@@ -8,7 +8,7 @@ The muscle skeleton MS-Human-700 moves as bodies and an ANNY avatar moves by bon
 
 ## What is here
 
-- `follow.sgd`: the mapping, as data plus arithmetic.
+- `guest/follow.sgd`: the mapping, as data plus arithmetic.
 - `data/drive.yamlld`: which body of the muscle skeleton drives which bone, canonical YAML-LD written by `tools/drive_table.exs`.
 - `proof/` and `tests/math_proof.gd`: what arithmetic a SafeGDScript guest has.
 - `tests/follow_gate.gd`, `tests/follow_rig.gd`, `tests/follow_movie.gd`: the gate against a reference, the apparatus, and the movie.

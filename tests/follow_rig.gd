@@ -101,7 +101,7 @@ func build(elf: String, glb: String, control: String) -> bool:
 		return false
 
 	var script: Object = ClassDB.instantiate("SafeGDScript")
-	script.set_source_code(FileAccess.get_file_as_string("res://follow.sgd"))
+	script.set_source_code(FileAccess.get_file_as_string("res://guest/follow.sgd"))
 	if script.get_compile_error() != "":
 		error = "follow.sgd does not compile: %s" % script.get_compile_error()
 		return false
