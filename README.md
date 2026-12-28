@@ -2,13 +2,21 @@
 
 The avatar follows the muscle skeleton: a SafeGDScript guest that poses ANNY's 104 bones from the body placements of MS-Human-700.
 
+## What it is for
+
+The muscle skeleton MS-Human-700 moves as bodies and an ANNY avatar moves by bones. This guest turns the placements of the first into the pose of the second.
+
 ## What is here
 
-- `follow.sgd`: the mapping, as data plus arithmetic.
+- `guest/follow.sgd`: the mapping, as data plus arithmetic.
 - `data/drive.yamlld`: which body of the muscle skeleton drives which bone, canonical YAML-LD written by `tools/drive_table.exs`.
 - `proof/` and `tests/math_proof.gd`: what arithmetic a SafeGDScript guest has.
 - `tests/follow_gate.gd`, `tests/follow_rig.gd`, `tests/follow_movie.gd`: the gate against a reference, the apparatus, and the movie.
 - `docs/follow.md`: frames, the mapping, the calls and the controls.
+
+## Build and run
+
+There is nothing to build ahead: the sandbox compiles the script when it loads it. Run the gate with a double-precision editor that has the sandbox built in:
 
     godot --headless --path . -s tests/follow_gate.gd -- <mujoco.double.elf> <anny_base.glb> <reference dir> [--control=swap]
 
@@ -36,6 +44,10 @@ Guests are SafeGDScript and gates are GDScript run on a double-precision editor 
 built in. A gate prints a `RESULT:` line and has controls that must fail. Comments are at most 3%
 of a file's lines, which `tools/comment_density.exs` of `interactor-presence-gates` checks, and
 the explanation is in the documentation.
+
+## Status
+
+The gates are run by hand. The hosted check covers file hygiene only.
 
 ## Licence
 
